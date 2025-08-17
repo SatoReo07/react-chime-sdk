@@ -30,15 +30,11 @@ exports.handler = async (event) => {
       TranscriptionConfiguration: {
         EngineTranscribeSettings: {
           LanguageCode: 'ja-JP',
-          PartialResultsStability: 'HIGH',
+          PartialResultsStability: 'high',
           ShowSpeakerLabels: true,
           MaxSpeakerLabels: 10,
-          VocabularyName: '',
-          VocabularyFilterName: '',
-          VocabularyFilterMethod: 'REMOVE',
-          LanguageModelName: '',
+          VocabularyFilterMethod: 'remove',
           EnablePartialResultsStabilization: true,
-          PartialResultsStability: 'HIGH',
           ContentIdentificationType: 'PII',
           ContentRedactionType: 'PII',
           PiiEntityTypes: 'BANK_ACCOUNT_NUMBER,BANK_ROUTING,CREDIT_DEBIT_NUMBER,CREDIT_DEBIT_CVV,CREDIT_DEBIT_EXPIRY,PIN,EMAIL,ADDRESS,NAME,PHONE,SSN,ALL',

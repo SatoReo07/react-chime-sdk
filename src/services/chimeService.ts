@@ -203,6 +203,7 @@ export class ChimeService {
           EngineTranscribeSettings: {
             LanguageCode: 'ja-JP',
             PartialResultsStability: 'high',
+            VocabularyFilterMethod: 'remove',
             EnablePartialResultsStabilization: true,
             ContentIdentificationType: 'PII',
             ContentRedactionType: 'PII',
