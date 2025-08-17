@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import ChimeService, { Meeting, Attendee } from '../services/chimeService';
+import AudioTranscription from './AudioTranscription';
 import './ChimeMeeting.css';
 
 const ChimeMeeting: React.FC = () => {
@@ -110,31 +111,8 @@ const ChimeMeeting: React.FC = () => {
     }
   };
 
-  // 直接Chime SDKを使用したミーティング作成（フォールバック）
-  const handleCreateMeetingDirect = async () => {
-    if (!meetingTitle.trim()) {
-      setError('ミーティングタイトルを入力してください');
-      return;
-    }
-
-    setLoading(true);
-    setError(null);
-    setSuccess(null);
-
-    try {
-      const result = await chimeService.createMeetingDirect({
-        title: meetingTitle,
-      });
-
-      setMeetingId(result.meetingId);
-      setMeeting(result.meeting);
-      setSuccess('ミーティングが直接作成されました！');
-    } catch (err) {
-      setError(`直接ミーティング作成に失敗しました: ${err instanceof Error ? err.message : 'Unknown error'}`);
-    } finally {
-      setLoading(false);
-    }
-  };
+  // 注意: ブラウザ環境ではAWS SDKを直接使用しない
+  // セキュリティ上の理由から、すべての操作はAPI Gateway経由で行う
 
   return (
     <div className="chime-meeting">
@@ -164,14 +142,7 @@ const ChimeMeeting: React.FC = () => {
             disabled={loading || !meetingTitle.trim()}
             className="primary-button"
           >
-            {loading ? '作成中...' : 'API経由でミーティング作成'}
-          </button>
-          <button
-            onClick={handleCreateMeetingDirect}
-            disabled={loading || !meetingTitle.trim()}
-            className="secondary-button"
-          >
-            {loading ? '作成中...' : '直接Chime SDKで作成'}
+            {loading ? '作成中...' : 'ミーティング作成'}
           </button>
         </div>
       </div>
@@ -261,6 +232,16 @@ const ChimeMeeting: React.FC = () => {
             <p><strong>参加トークン:</strong> {attendee.JoinToken}</p>
           </div>
         </div>
+      )}
+
+      {/* 音声入力 & 文字起こし */}
+      {attendee && meeting && (
+        <AudioTranscription
+          meetingId={meeting.MeetingId}
+          attendeeId={attendee.AttendeeId}
+          joinToken={attendee.JoinToken}
+          meeting={meeting}
+        />
       )}
     </div>
   );

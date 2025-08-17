@@ -147,77 +147,8 @@ export class ChimeService {
     }
   }
 
-  // 直接Chime SDKを使用してミーティング作成（フォールバック用）
-  async createMeetingDirect(request: CreateMeetingRequest): Promise<{ meetingId: string; meeting: Meeting }> {
-    try {
-      const createMeetingResponse = await this.client.createMeeting({
-        MediaRegion: 'us-east-1',
-        ExternalMeetingId: request.title || `Meeting-${Date.now()}`,
-        MeetingFeatures: {
-          Audio: {
-            EchoReduction: 'AVAILABLE',
-          },
-          Video: {
-            MaxResolution: 'HD',
-          },
-          Content: {
-            MaxResolution: 'FHD',
-          },
-        },
-      });
-
-      const meetingId = createMeetingResponse.Meeting!.MeetingId!;
-      const meeting = createMeetingResponse.Meeting! as Meeting;
-
-      return { meetingId, meeting };
-    } catch (error) {
-      console.error('Error creating meeting directly:', error);
-      throw error;
-    }
-  }
-
-  // 直接Chime SDKを使用してアテンダー作成（フォールバック用）
-  async createAttendeeDirect(meetingId: string, externalUserId: string): Promise<{ attendeeId: string; attendee: Attendee }> {
-    try {
-      const createAttendeeResponse = await this.client.createAttendee({
-        MeetingId: meetingId,
-        ExternalUserId: externalUserId,
-      });
-
-      const attendeeId = createAttendeeResponse.Attendee!.AttendeeId!;
-      const attendee = createAttendeeResponse.Attendee! as Attendee;
-
-      return { attendeeId, attendee };
-    } catch (error) {
-      console.error('Error creating attendee directly:', error);
-      throw error;
-    }
-  }
-
-  // 直接Chime SDKを使用して文字起こし開始（フォールバック用）
-  async startTranscriptionDirect(meetingId: string): Promise<void> {
-    try {
-      await this.client.startMeetingTranscription({
-        MeetingId: meetingId,
-        TranscriptionConfiguration: {
-          EngineTranscribeSettings: {
-            LanguageCode: 'ja-JP',
-            PartialResultsStability: 'high',
-            VocabularyFilterMethod: 'remove',
-            EnablePartialResultsStabilization: true,
-            ContentIdentificationType: 'PII',
-            ContentRedactionType: 'PII',
-            PiiEntityTypes: 'BANK_ACCOUNT_NUMBER,BANK_ROUTING,CREDIT_DEBIT_NUMBER,CREDIT_DEBIT_CVV,CREDIT_DEBIT_EXPIRY,PIN,EMAIL,ADDRESS,NAME,PHONE,SSN,ALL',
-            LanguageOptions: 'ja-JP',
-            PreferredLanguage: 'ja-JP',
-          },
-        },
-      });
-    } catch (error) {
-      console.error('Error starting transcription directly:', error);
-      throw error;
-    }
-  }
+  // 注意: ブラウザ環境ではAWS SDKを直接使用しない
+  // セキュリティ上の理由から、すべての操作はAPI Gateway経由で行う
 }
 
 export default ChimeService;
