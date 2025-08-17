@@ -1,0 +1,81 @@
+{
+  "version": "48.0.0",
+  "files": {
+    "f2f32aa85061d6d2bbb96fe7d23ef90ed1e14a3ea91bc279b60ed64ad5832817": {
+      "displayName": "CreateMeetingFunction/Code",
+      "source": {
+        "path": "asset.f2f32aa85061d6d2bbb96fe7d23ef90ed1e14a3ea91bc279b60ed64ad5832817",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "934697151721-ap-northeast-1-418478d4": {
+          "bucketName": "cdk-hnb659fds-assets-934697151721-ap-northeast-1",
+          "objectKey": "f2f32aa85061d6d2bbb96fe7d23ef90ed1e14a3ea91bc279b60ed64ad5832817.zip",
+          "region": "ap-northeast-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::934697151721:role/cdk-hnb659fds-file-publishing-role-934697151721-ap-northeast-1"
+        }
+      }
+    },
+    "2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d": {
+      "displayName": "LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/Code",
+      "source": {
+        "path": "asset.2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "934697151721-ap-northeast-1-92830ad0": {
+          "bucketName": "cdk-hnb659fds-assets-934697151721-ap-northeast-1",
+          "objectKey": "2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d.zip",
+          "region": "ap-northeast-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::934697151721:role/cdk-hnb659fds-file-publishing-role-934697151721-ap-northeast-1"
+        }
+      }
+    },
+    "39e8bb43dff36ec964c68fcf50e675a6f4643468e0fffdf4e0d024b7ccf5a41c": {
+      "displayName": "JoinMeetingFunction/Code",
+      "source": {
+        "path": "asset.39e8bb43dff36ec964c68fcf50e675a6f4643468e0fffdf4e0d024b7ccf5a41c",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "934697151721-ap-northeast-1-bf326668": {
+          "bucketName": "cdk-hnb659fds-assets-934697151721-ap-northeast-1",
+          "objectKey": "39e8bb43dff36ec964c68fcf50e675a6f4643468e0fffdf4e0d024b7ccf5a41c.zip",
+          "region": "ap-northeast-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::934697151721:role/cdk-hnb659fds-file-publishing-role-934697151721-ap-northeast-1"
+        }
+      }
+    },
+    "904d25f4dcf4e5e6b4880c1791198e57590689c30f8b3220ed36b38421762cfb": {
+      "displayName": "StartTranscriptionFunction/Code",
+      "source": {
+        "path": "asset.904d25f4dcf4e5e6b4880c1791198e57590689c30f8b3220ed36b38421762cfb",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "934697151721-ap-northeast-1-2a8af962": {
+          "bucketName": "cdk-hnb659fds-assets-934697151721-ap-northeast-1",
+          "objectKey": "904d25f4dcf4e5e6b4880c1791198e57590689c30f8b3220ed36b38421762cfb.zip",
+          "region": "ap-northeast-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::934697151721:role/cdk-hnb659fds-file-publishing-role-934697151721-ap-northeast-1"
+        }
+      }
+    },
+    "de7466a37e13bc3edd213651275dd197c661a66aa56406f9bbe3c23d0cc3820d": {
+      "displayName": "ReactChimeCdkStack Template",
+      "source": {
+        "path": "ReactChimeCdkStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "934697151721-ap-northeast-1-a4da2fcc": {
+          "bucketName": "cdk-hnb659fds-assets-934697151721-ap-northeast-1",
+          "objectKey": "de7466a37e13bc3edd213651275dd197c661a66aa56406f9bbe3c23d0cc3820d.json",
+          "region": "ap-northeast-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::934697151721:role/cdk-hnb659fds-file-publishing-role-934697151721-ap-northeast-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}
