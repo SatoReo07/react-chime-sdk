@@ -1,6 +1,0 @@
-{
-  "ReactChimeCdkStack": {
-    "ApiGatewayUrl": "https://cfcen7aak6.execute-api.ap-northeast-1.amazonaws.com/prod/",
-    "ChimeApiEndpoint5EAA9F68": "https://cfcen7aak6.execute-api.ap-northeast-1.amazonaws.com/prod/"
-  }
-}
