@@ -1,0 +1,8 @@
+{
+  "version": "1.4",
+  "custom": {
+    "invokeBedrockFunctionName": "amplify-reacttranscribe-k-createmeetinglambda92999-rxTn6LeXWNeN",
+    "joinMeetingFunctionName": "amplify-reacttranscribe-k-joinmeetinglambda2027AEF-2ExK0VpN7E8I",
+    "startTranscriptionFunctionName": "amplify-reacttranscribe-k-starttranscriptionlambda-i5dL3flWfwLu"
+  }
+}

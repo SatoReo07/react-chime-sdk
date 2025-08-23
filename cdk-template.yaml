@@ -1,0 +1,666 @@
+
+> react-transcribe@0.0.0 cdk
+> cdk synth
+
+Resources:
+  ChimeLambdaRoleDB8D49A3:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Action: sts:AssumeRole
+            Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+        Version: "2012-10-17"
+      ManagedPolicyArns:
+        - Fn::Join:
+            - ""
+            - - "arn:"
+              - Ref: AWS::Partition
+              - :iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeLambdaRole/Resource
+  ChimeLambdaRoleDefaultPolicy1C8CC7AC:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyDocument:
+        Statement:
+          - Action:
+              - chime:CreateAttendee
+              - chime:CreateMeeting
+              - chime:DeleteMeeting
+              - chime:GetAttendee
+              - chime:GetMeeting
+              - chime:ListAttendees
+              - chime:ListMeetings
+              - chime:StartMeetingTranscription
+              - chime:StopMeetingTranscription
+            Effect: Allow
+            Resource: "*"
+        Version: "2012-10-17"
+      PolicyName: ChimeLambdaRoleDefaultPolicy1C8CC7AC
+      Roles:
+        - Ref: ChimeLambdaRoleDB8D49A3
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeLambdaRole/DefaultPolicy/Resource
+  CreateMeetingFunctionE92C6381:
+    Type: AWS::Lambda::Function
+    Properties:
+      Code:
+        S3Bucket: cdk-hnb659fds-assets-934697151721-ap-northeast-1
+        S3Key: f2f32aa85061d6d2bbb96fe7d23ef90ed1e14a3ea91bc279b60ed64ad5832817.zip
+      Environment:
+        Variables:
+          REGION: ap-northeast-1
+      Handler: index.handler
+      Role:
+        Fn::GetAtt:
+          - ChimeLambdaRoleDB8D49A3
+          - Arn
+      Runtime: nodejs18.x
+    DependsOn:
+      - ChimeLambdaRoleDefaultPolicy1C8CC7AC
+      - ChimeLambdaRoleDB8D49A3
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/CreateMeetingFunction/Resource
+      aws:asset:path: asset.f2f32aa85061d6d2bbb96fe7d23ef90ed1e14a3ea91bc279b60ed64ad5832817
+      aws:asset:is-bundled: false
+      aws:asset:property: Code
+  CreateMeetingFunctionLogRetention199E8B8A:
+    Type: Custom::LogRetention
+    Properties:
+      ServiceToken:
+        Fn::GetAtt:
+          - LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A
+          - Arn
+      LogGroupName:
+        Fn::Join:
+          - ""
+          - - /aws/lambda/
+            - Ref: CreateMeetingFunctionE92C6381
+      RetentionInDays: 7
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/CreateMeetingFunction/LogRetention/Resource
+  LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Statement:
+          - Action: sts:AssumeRole
+            Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+        Version: "2012-10-17"
+      ManagedPolicyArns:
+        - Fn::Join:
+            - ""
+            - - "arn:"
+              - Ref: AWS::Partition
+              - :iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/Resource
+  LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyDocument:
+        Statement:
+          - Action:
+              - logs:DeleteRetentionPolicy
+              - logs:PutRetentionPolicy
+            Effect: Allow
+            Resource: "*"
+        Version: "2012-10-17"
+      PolicyName: LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB
+      Roles:
+        - Ref: LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/ServiceRole/DefaultPolicy/Resource
+  LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A:
+    Type: AWS::Lambda::Function
+    Properties:
+      Handler: index.handler
+      Runtime: nodejs22.x
+      Timeout: 900
+      Code:
+        S3Bucket: cdk-hnb659fds-assets-934697151721-ap-northeast-1
+        S3Key: 2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d.zip
+      Role:
+        Fn::GetAtt:
+          - LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB
+          - Arn
+    DependsOn:
+      - LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRoleDefaultPolicyADDA7DEB
+      - LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aServiceRole9741ECFB
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8a/Resource
+      aws:asset:path: asset.2819175352ad1ce0dae768e83fc328fb70fb5f10b4a8ff0ccbcb791f02b0716d
+      aws:asset:is-bundled: false
+      aws:asset:property: Code
+  JoinMeetingFunction99A157B7:
+    Type: AWS::Lambda::Function
+    Properties:
+      Code:
+        S3Bucket: cdk-hnb659fds-assets-934697151721-ap-northeast-1
+        S3Key: 39e8bb43dff36ec964c68fcf50e675a6f4643468e0fffdf4e0d024b7ccf5a41c.zip
+      Environment:
+        Variables:
+          REGION: ap-northeast-1
+      Handler: index.handler
+      Role:
+        Fn::GetAtt:
+          - ChimeLambdaRoleDB8D49A3
+          - Arn
+      Runtime: nodejs18.x
+    DependsOn:
+      - ChimeLambdaRoleDefaultPolicy1C8CC7AC
+      - ChimeLambdaRoleDB8D49A3
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/JoinMeetingFunction/Resource
+      aws:asset:path: asset.39e8bb43dff36ec964c68fcf50e675a6f4643468e0fffdf4e0d024b7ccf5a41c
+      aws:asset:is-bundled: false
+      aws:asset:property: Code
+  JoinMeetingFunctionLogRetention62A4E600:
+    Type: Custom::LogRetention
+    Properties:
+      ServiceToken:
+        Fn::GetAtt:
+          - LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A
+          - Arn
+      LogGroupName:
+        Fn::Join:
+          - ""
+          - - /aws/lambda/
+            - Ref: JoinMeetingFunction99A157B7
+      RetentionInDays: 7
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/JoinMeetingFunction/LogRetention/Resource
+  StartTranscriptionFunction57BA9F84:
+    Type: AWS::Lambda::Function
+    Properties:
+      Code:
+        S3Bucket: cdk-hnb659fds-assets-934697151721-ap-northeast-1
+        S3Key: 44864ea0e64aca4d1f5a2de0d17ea6eb485cb89f4ea16bd1e3a3346ed5ed5034.zip
+      Environment:
+        Variables:
+          REGION: ap-northeast-1
+      Handler: index.handler
+      Role:
+        Fn::GetAtt:
+          - ChimeLambdaRoleDB8D49A3
+          - Arn
+      Runtime: nodejs18.x
+    DependsOn:
+      - ChimeLambdaRoleDefaultPolicy1C8CC7AC
+      - ChimeLambdaRoleDB8D49A3
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/StartTranscriptionFunction/Resource
+      aws:asset:path: asset.44864ea0e64aca4d1f5a2de0d17ea6eb485cb89f4ea16bd1e3a3346ed5ed5034
+      aws:asset:is-bundled: false
+      aws:asset:property: Code
+  StartTranscriptionFunctionLogRetention827622FC:
+    Type: Custom::LogRetention
+    Properties:
+      ServiceToken:
+        Fn::GetAtt:
+          - LogRetentionaae0aa3c5b4d4f87b02d85b201efdd8aFD4BFC8A
+          - Arn
+      LogGroupName:
+        Fn::Join:
+          - ""
+          - - /aws/lambda/
+            - Ref: StartTranscriptionFunction57BA9F84
+      RetentionInDays: 7
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/StartTranscriptionFunction/LogRetention/Resource
+  ChimeApi6973D514:
+    Type: AWS::ApiGateway::RestApi
+    Properties:
+      Description: API for managing Chime meetings and transcription
+      Name: Chime Meeting API
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Resource
+  ChimeApiDeployment7CA8A0065234030009396ce91b720b402c6c0303:
+    Type: AWS::ApiGateway::Deployment
+    Properties:
+      Description: API for managing Chime meetings and transcription
+      RestApiId:
+        Ref: ChimeApi6973D514
+    DependsOn:
+      - ChimeApimeetingsmeetingIdOPTIONS3DC17FE2
+      - ChimeApimeetingsmeetingId428577DA
+      - ChimeApimeetingsmeetingIdtranscriptionOPTIONS31EBE951
+      - ChimeApimeetingsmeetingIdtranscriptionPOST5493EEFE
+      - ChimeApimeetingsmeetingIdtranscription6C6289CE
+      - ChimeApimeetingsjoinOPTIONS8BB20710
+      - ChimeApimeetingsjoinPOST0BDF2275
+      - ChimeApimeetingsjoinE51835DA
+      - ChimeApimeetingsOPTIONSD81D46FE
+      - ChimeApimeetingsPOST942DBE62
+      - ChimeApimeetingsCE4F30CC
+      - ChimeApiOPTIONS08296100
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Deployment/Resource
+      aws:cdk:do-not-refactor: true
+  ChimeApiDeploymentStageprod64479130:
+    Type: AWS::ApiGateway::Stage
+    Properties:
+      DeploymentId:
+        Ref: ChimeApiDeployment7CA8A0065234030009396ce91b720b402c6c0303
+      RestApiId:
+        Ref: ChimeApi6973D514
+      StageName: prod
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/DeploymentStage.prod/Resource
+  ChimeApiOPTIONS08296100:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      ApiKeyRequired: false
+      AuthorizationType: NONE
+      HttpMethod: OPTIONS
+      Integration:
+        IntegrationResponses:
+          - ResponseParameters:
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'"
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+            StatusCode: "204"
+        RequestTemplates:
+          application/json: "{ statusCode: 200 }"
+        Type: MOCK
+      MethodResponses:
+        - ResponseParameters:
+            method.response.header.Access-Control-Allow-Headers: true
+            method.response.header.Access-Control-Allow-Origin: true
+            method.response.header.Access-Control-Allow-Methods: true
+          StatusCode: "204"
+      ResourceId:
+        Fn::GetAtt:
+          - ChimeApi6973D514
+          - RootResourceId
+      RestApiId:
+        Ref: ChimeApi6973D514
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/OPTIONS/Resource
+  ChimeApimeetingsCE4F30CC:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      ParentId:
+        Fn::GetAtt:
+          - ChimeApi6973D514
+          - RootResourceId
+      PathPart: meetings
+      RestApiId:
+        Ref: ChimeApi6973D514
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/Resource
+  ChimeApimeetingsOPTIONSD81D46FE:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      ApiKeyRequired: false
+      AuthorizationType: NONE
+      HttpMethod: OPTIONS
+      Integration:
+        IntegrationResponses:
+          - ResponseParameters:
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'"
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+            StatusCode: "204"
+        RequestTemplates:
+          application/json: "{ statusCode: 200 }"
+        Type: MOCK
+      MethodResponses:
+        - ResponseParameters:
+            method.response.header.Access-Control-Allow-Headers: true
+            method.response.header.Access-Control-Allow-Origin: true
+            method.response.header.Access-Control-Allow-Methods: true
+          StatusCode: "204"
+      ResourceId:
+        Ref: ChimeApimeetingsCE4F30CC
+      RestApiId:
+        Ref: ChimeApi6973D514
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/OPTIONS/Resource
+  ChimeApimeetingsPOSTApiPermissionReactChimeCdkStackChimeApiCAC1A51BPOSTmeetings62F347DE:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName:
+        Fn::GetAtt:
+          - CreateMeetingFunctionE92C6381
+          - Arn
+      Principal: apigateway.amazonaws.com
+      SourceArn:
+        Fn::Join:
+          - ""
+          - - "arn:"
+            - Ref: AWS::Partition
+            - ":execute-api:ap-northeast-1:934697151721:"
+            - Ref: ChimeApi6973D514
+            - /
+            - Ref: ChimeApiDeploymentStageprod64479130
+            - /POST/meetings
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/POST/ApiPermission.ReactChimeCdkStackChimeApiCAC1A51B.POST..meetings
+  ChimeApimeetingsPOSTApiPermissionTestReactChimeCdkStackChimeApiCAC1A51BPOSTmeetingsF23EBF70:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName:
+        Fn::GetAtt:
+          - CreateMeetingFunctionE92C6381
+          - Arn
+      Principal: apigateway.amazonaws.com
+      SourceArn:
+        Fn::Join:
+          - ""
+          - - "arn:"
+            - Ref: AWS::Partition
+            - ":execute-api:ap-northeast-1:934697151721:"
+            - Ref: ChimeApi6973D514
+            - /test-invoke-stage/POST/meetings
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/POST/ApiPermission.Test.ReactChimeCdkStackChimeApiCAC1A51B.POST..meetings
+  ChimeApimeetingsPOST942DBE62:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      AuthorizationType: NONE
+      HttpMethod: POST
+      Integration:
+        IntegrationHttpMethod: POST
+        Type: AWS_PROXY
+        Uri:
+          Fn::Join:
+            - ""
+            - - "arn:"
+              - Ref: AWS::Partition
+              - :apigateway:ap-northeast-1:lambda:path/2015-03-31/functions/
+              - Fn::GetAtt:
+                  - CreateMeetingFunctionE92C6381
+                  - Arn
+              - /invocations
+      ResourceId:
+        Ref: ChimeApimeetingsCE4F30CC
+      RestApiId:
+        Ref: ChimeApi6973D514
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/POST/Resource
+  ChimeApimeetingsjoinE51835DA:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      ParentId:
+        Ref: ChimeApimeetingsCE4F30CC
+      PathPart: join
+      RestApiId:
+        Ref: ChimeApi6973D514
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/join/Resource
+  ChimeApimeetingsjoinOPTIONS8BB20710:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      ApiKeyRequired: false
+      AuthorizationType: NONE
+      HttpMethod: OPTIONS
+      Integration:
+        IntegrationResponses:
+          - ResponseParameters:
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'"
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+            StatusCode: "204"
+        RequestTemplates:
+          application/json: "{ statusCode: 200 }"
+        Type: MOCK
+      MethodResponses:
+        - ResponseParameters:
+            method.response.header.Access-Control-Allow-Headers: true
+            method.response.header.Access-Control-Allow-Origin: true
+            method.response.header.Access-Control-Allow-Methods: true
+          StatusCode: "204"
+      ResourceId:
+        Ref: ChimeApimeetingsjoinE51835DA
+      RestApiId:
+        Ref: ChimeApi6973D514
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/join/OPTIONS/Resource
+  ChimeApimeetingsjoinPOSTApiPermissionReactChimeCdkStackChimeApiCAC1A51BPOSTmeetingsjoin08E35837:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName:
+        Fn::GetAtt:
+          - JoinMeetingFunction99A157B7
+          - Arn
+      Principal: apigateway.amazonaws.com
+      SourceArn:
+        Fn::Join:
+          - ""
+          - - "arn:"
+            - Ref: AWS::Partition
+            - ":execute-api:ap-northeast-1:934697151721:"
+            - Ref: ChimeApi6973D514
+            - /
+            - Ref: ChimeApiDeploymentStageprod64479130
+            - /POST/meetings/join
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/join/POST/ApiPermission.ReactChimeCdkStackChimeApiCAC1A51B.POST..meetings.join
+  ChimeApimeetingsjoinPOSTApiPermissionTestReactChimeCdkStackChimeApiCAC1A51BPOSTmeetingsjoin1EF0DA19:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName:
+        Fn::GetAtt:
+          - JoinMeetingFunction99A157B7
+          - Arn
+      Principal: apigateway.amazonaws.com
+      SourceArn:
+        Fn::Join:
+          - ""
+          - - "arn:"
+            - Ref: AWS::Partition
+            - ":execute-api:ap-northeast-1:934697151721:"
+            - Ref: ChimeApi6973D514
+            - /test-invoke-stage/POST/meetings/join
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/join/POST/ApiPermission.Test.ReactChimeCdkStackChimeApiCAC1A51B.POST..meetings.join
+  ChimeApimeetingsjoinPOST0BDF2275:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      AuthorizationType: NONE
+      HttpMethod: POST
+      Integration:
+        IntegrationHttpMethod: POST
+        Type: AWS_PROXY
+        Uri:
+          Fn::Join:
+            - ""
+            - - "arn:"
+              - Ref: AWS::Partition
+              - :apigateway:ap-northeast-1:lambda:path/2015-03-31/functions/
+              - Fn::GetAtt:
+                  - JoinMeetingFunction99A157B7
+                  - Arn
+              - /invocations
+      ResourceId:
+        Ref: ChimeApimeetingsjoinE51835DA
+      RestApiId:
+        Ref: ChimeApi6973D514
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/join/POST/Resource
+  ChimeApimeetingsmeetingId428577DA:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      ParentId:
+        Ref: ChimeApimeetingsCE4F30CC
+      PathPart: "{meetingId}"
+      RestApiId:
+        Ref: ChimeApi6973D514
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/{meetingId}/Resource
+  ChimeApimeetingsmeetingIdOPTIONS3DC17FE2:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      ApiKeyRequired: false
+      AuthorizationType: NONE
+      HttpMethod: OPTIONS
+      Integration:
+        IntegrationResponses:
+          - ResponseParameters:
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'"
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+            StatusCode: "204"
+        RequestTemplates:
+          application/json: "{ statusCode: 200 }"
+        Type: MOCK
+      MethodResponses:
+        - ResponseParameters:
+            method.response.header.Access-Control-Allow-Headers: true
+            method.response.header.Access-Control-Allow-Origin: true
+            method.response.header.Access-Control-Allow-Methods: true
+          StatusCode: "204"
+      ResourceId:
+        Ref: ChimeApimeetingsmeetingId428577DA
+      RestApiId:
+        Ref: ChimeApi6973D514
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/{meetingId}/OPTIONS/Resource
+  ChimeApimeetingsmeetingIdtranscription6C6289CE:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      ParentId:
+        Ref: ChimeApimeetingsmeetingId428577DA
+      PathPart: transcription
+      RestApiId:
+        Ref: ChimeApi6973D514
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/{meetingId}/transcription/Resource
+  ChimeApimeetingsmeetingIdtranscriptionOPTIONS31EBE951:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      ApiKeyRequired: false
+      AuthorizationType: NONE
+      HttpMethod: OPTIONS
+      Integration:
+        IntegrationResponses:
+          - ResponseParameters:
+              method.response.header.Access-Control-Allow-Headers: "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'"
+              method.response.header.Access-Control-Allow-Origin: "'*'"
+              method.response.header.Access-Control-Allow-Methods: "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+            StatusCode: "204"
+        RequestTemplates:
+          application/json: "{ statusCode: 200 }"
+        Type: MOCK
+      MethodResponses:
+        - ResponseParameters:
+            method.response.header.Access-Control-Allow-Headers: true
+            method.response.header.Access-Control-Allow-Origin: true
+            method.response.header.Access-Control-Allow-Methods: true
+          StatusCode: "204"
+      ResourceId:
+        Ref: ChimeApimeetingsmeetingIdtranscription6C6289CE
+      RestApiId:
+        Ref: ChimeApi6973D514
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/{meetingId}/transcription/OPTIONS/Resource
+  ChimeApimeetingsmeetingIdtranscriptionPOSTApiPermissionReactChimeCdkStackChimeApiCAC1A51BPOSTmeetingsmeetingIdtranscription9A10C86E:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName:
+        Fn::GetAtt:
+          - StartTranscriptionFunction57BA9F84
+          - Arn
+      Principal: apigateway.amazonaws.com
+      SourceArn:
+        Fn::Join:
+          - ""
+          - - "arn:"
+            - Ref: AWS::Partition
+            - ":execute-api:ap-northeast-1:934697151721:"
+            - Ref: ChimeApi6973D514
+            - /
+            - Ref: ChimeApiDeploymentStageprod64479130
+            - /POST/meetings/*/transcription
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/{meetingId}/transcription/POST/ApiPermission.ReactChimeCdkStackChimeApiCAC1A51B.POST..meetings.{meetingId}.transcription
+  ChimeApimeetingsmeetingIdtranscriptionPOSTApiPermissionTestReactChimeCdkStackChimeApiCAC1A51BPOSTmeetingsmeetingIdtranscription57A09AC5:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName:
+        Fn::GetAtt:
+          - StartTranscriptionFunction57BA9F84
+          - Arn
+      Principal: apigateway.amazonaws.com
+      SourceArn:
+        Fn::Join:
+          - ""
+          - - "arn:"
+            - Ref: AWS::Partition
+            - ":execute-api:ap-northeast-1:934697151721:"
+            - Ref: ChimeApi6973D514
+            - /test-invoke-stage/POST/meetings/*/transcription
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/{meetingId}/transcription/POST/ApiPermission.Test.ReactChimeCdkStackChimeApiCAC1A51B.POST..meetings.{meetingId}.transcription
+  ChimeApimeetingsmeetingIdtranscriptionPOST5493EEFE:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      AuthorizationType: NONE
+      HttpMethod: POST
+      Integration:
+        IntegrationHttpMethod: POST
+        Type: AWS_PROXY
+        Uri:
+          Fn::Join:
+            - ""
+            - - "arn:"
+              - Ref: AWS::Partition
+              - :apigateway:ap-northeast-1:lambda:path/2015-03-31/functions/
+              - Fn::GetAtt:
+                  - StartTranscriptionFunction57BA9F84
+                  - Arn
+              - /invocations
+      ResourceId:
+        Ref: ChimeApimeetingsmeetingIdtranscription6C6289CE
+      RestApiId:
+        Ref: ChimeApi6973D514
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/ChimeApi/Default/meetings/{meetingId}/transcription/POST/Resource
+  CDKMetadata:
+    Type: AWS::CDK::Metadata
+    Properties:
+      Analytics: v2:deflate64:H4sIAAAAAAAA/02OTW6DQAyFz5L9xC1k0XXSqqtUjcgBImdwqcMwg7ApQoi7VzNQldX77Oefl0OeZfC8w0H2tqz3ju8wXRVtbXCQ28TYwFQER+b1yye9BMd2jOVCs3HY3EuE6b33Vjn46G35Ql3DIhz8bORwQxFSgWMUIwc49bYmPaGQcaESOIeqICWf1rHlCpUGHGEqSPTYckqy4hu1LowNeY3dTXVVrFLmBQqS0HeW0pcP0u9QRnOlP3e9nHie/9spajzEvtrORP7ste11Nj6UBA95+slzyF4g2z2Eed/1XrkhKBb9BUYBc8huAQAA
+    Metadata:
+      aws:cdk:path: ReactChimeCdkStack/CDKMetadata/Default
+Outputs:
+  ChimeApiEndpoint5EAA9F68:
+    Value:
+      Fn::Join:
+        - ""
+        - - https://
+          - Ref: ChimeApi6973D514
+          - .execute-api.ap-northeast-1.
+          - Ref: AWS::URLSuffix
+          - /
+          - Ref: ChimeApiDeploymentStageprod64479130
+          - /
+  ApiGatewayUrl:
+    Description: API Gateway URL
+    Value:
+      Fn::Join:
+        - ""
+        - - https://
+          - Ref: ChimeApi6973D514
+          - .execute-api.ap-northeast-1.
+          - Ref: AWS::URLSuffix
+          - /
+          - Ref: ChimeApiDeploymentStageprod64479130
+          - /
+Parameters:
+  BootstrapVersion:
+    Type: AWS::SSM::Parameter::Value<String>
+    Default: /cdk-bootstrap/hnb659fds/version
+    Description: Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]
+
