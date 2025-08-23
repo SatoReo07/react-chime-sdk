@@ -62,7 +62,7 @@ npm run cdk:deploy
 デプロイ後、出力されたAPI Gateway URLを環境変数に設定：
 
 ```bash
-export REACT_APP_API_URL="https://your-api-gateway-url.amazonaws.com"
+export VITE_API_URL="https://your-api-gateway-url.amazonaws.com"
 ```
 
 ### 5. アプリケーションの起動

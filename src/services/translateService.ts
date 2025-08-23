@@ -2,10 +2,10 @@ import { TranslateClient, TranslateTextCommand } from '@aws-sdk/client-translate
 
 // AWS Translateクライアントの設定
 const translateClient = new TranslateClient({
-  region: import.meta.env.REACT_APP_AWS_REGION || 'ap-northeast-1',
+  region: import.meta.env.VITE_AWS_REGION || 'ap-northeast-1',
   credentials: {
-    accessKeyId: import.meta.env.REACT_APP_AWS_ACCESS_KEY_ID || '',
-    secretAccessKey: import.meta.env.REACT_APP_AWS_SECRET_ACCESS_KEY || '',
+    accessKeyId: import.meta.env.VITE_AWS_ACCESS_KEY_ID || '',
+    secretAccessKey: import.meta.env.VITE_AWS_SECRET_ACCESS_KEY || '',
   },
 });
 
