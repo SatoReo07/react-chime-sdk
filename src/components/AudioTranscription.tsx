@@ -146,7 +146,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
       // 初期メッセージ
       const initialSegment: TranscriptionSegment = {
         id: Date.now().toString(),
-        text: '文字起こしが開始されました。音声を入力してください。',
+        text: '🎙️ 音声認識を開始しました。マイクに向かって話してください。',
         speaker: 'システム',
         timestamp: new Date(),
         isPartial: false,
@@ -168,49 +168,11 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
         setError('このブラウザでは音声認識がサポートされていません。Chrome、Edge、Safariをお試しください。');
       }
       
-      // Chime SDKの音声レベル監視も併用（音量レベルの表示用）
-      const audioVideo = meetingSessionRef.current.audioVideo;
+      // Chime SDKの音声レベル監視は削除（Web Speech APIのみ使用）
       
-      // 音声レベル監視の開始
-      audioVideo.realtimeSubscribeToVolumeIndicator(attendeeId, (attendeeId, volume, muted, signalStrength) => {
-        if (volume > 0.1 && !muted) { // 音声が検出された場合
-          // 音声検出の即座の表示
-          const volumeSegment: TranscriptionSegment = {
-            id: Date.now().toString(),
-            text: `🎤 音声検出: 音量レベル ${Math.round(volume * 100)}%`,
-            speaker: '音声入力',
-            timestamp: new Date(),
-            isPartial: true,
-          };
-          
-          setTranscriptionSegments(prev => [...prev, volumeSegment]);
-        }
-      });
+      // 手動テスト機能は削除（実際の音声認識のみ使用）
       
-      // 音声入力の手動テスト用ボタン（デモ用）
-      setTimeout(() => {
-        const demoSegment: TranscriptionSegment = {
-          id: Date.now().toString(),
-          text: '🎯 音声入力のテスト: "こんにちは、テストです"',
-          speaker: 'デモ',
-          timestamp: new Date(),
-          isPartial: false,
-        };
-        setTranscriptionSegments(prev => [...prev, demoSegment]);
-      }, 3000);
-      
-      // 定期的な音声監視メッセージ
-      transcriptionTimerRef.current = setInterval(() => {
-        const monitoringSegment: TranscriptionSegment = {
-          id: Date.now().toString(),
-          text: `📡 音声監視中... (${new Date().toLocaleTimeString()})`,
-          speaker: 'システム',
-          timestamp: new Date(),
-          isPartial: true,
-        };
-        
-        setTranscriptionSegments(prev => [...prev, monitoringSegment]);
-      }, 15000); // 15秒ごと（頻度を下げる）
+      // 定期的な監視メッセージは削除（実際の音声認識のみ使用）
       
     } catch (error) {
       console.error('Error starting transcription:', error);
@@ -229,7 +191,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
     const recognition = new SpeechRecognition();
     
     recognition.continuous = true;
-    recognition.interimResults = true;
+    recognition.interimResults = false; // 中間結果は無効（最終結果のみ）
     recognition.lang = 'ja-JP'; // 日本語
     
     recognition.onstart = () => {
@@ -239,18 +201,15 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
     
     recognition.onresult = (event) => {
       let finalTranscript = '';
-      let interimTranscript = '';
       
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const transcript = event.results[i][0].transcript;
         if (event.results[i].isFinal) {
           finalTranscript += transcript;
-        } else {
-          interimTranscript += transcript;
         }
       }
       
-      // 最終結果がある場合
+      // 最終結果がある場合のみ表示
       if (finalTranscript) {
         const speechSegment: TranscriptionSegment = {
           id: Date.now().toString(),
@@ -266,23 +225,6 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
         if (autoTranslate) {
           translateSegment(speechSegment);
         }
-      }
-      
-      // 中間結果がある場合
-      if (interimTranscript && interimTranscript !== finalTranscript) {
-        const interimSegment: TranscriptionSegment = {
-          id: `interim-${Date.now()}`,
-          text: `⏳ "${interimTranscript}" (認識中...)`,
-          speaker: 'ユーザー',
-          timestamp: new Date(),
-          isPartial: true,
-        };
-        
-        setTranscriptionSegments(prev => {
-          // 既存の中間結果を更新
-          const filtered = prev.filter(s => !s.id.startsWith('interim-'));
-          return [...filtered, interimSegment];
-        });
       }
     };
     
@@ -410,34 +352,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
     }
   };
 
-  // 音声入力テスト（手動で音声セグメントを追加）
-  const testVoiceInput = () => {
-    const testPhrases = [
-      'こんにちは、テストです',
-      '音声入力のテストを行っています',
-      'マイクが正常に動作しているか確認してください',
-      'Chime SDKの音声機能をテスト中です',
-      '翻訳機能もテストできます',
-      'リアルタイム文字起こしのテストです'
-    ];
-    
-    const randomPhrase = testPhrases[Math.floor(Math.random() * testPhrases.length)];
-    
-    const testSegment: TranscriptionSegment = {
-      id: Date.now().toString(),
-      text: `🎤 音声テスト: "${randomPhrase}"`,
-      speaker: 'テストユーザー',
-      timestamp: new Date(),
-      isPartial: false,
-    };
-    
-    setTranscriptionSegments(prev => [...prev, testSegment]);
-    
-    // 自動翻訳が有効な場合、翻訳を実行
-    if (autoTranslate) {
-      translateSegment(testSegment);
-    }
-  };
+
 
   // ミーティングから退出
   const leaveMeeting = async () => {
@@ -527,15 +442,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
             {isTranslating ? '翻訳中...' : 'すべて翻訳'}
           </button>
         </div>
-        <div className="setting-group">
-          <button
-            onClick={testVoiceInput}
-            disabled={!isTranscribing}
-            className="secondary-button"
-          >
-            🎤 音声入力テスト
-          </button>
-        </div>
+
       </div>
       
       {/* コントロールボタン */}
