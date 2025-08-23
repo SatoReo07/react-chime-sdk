@@ -45,25 +45,21 @@ AWS Chime SDK
 npm install
 ```
 
-### 2. AWS CDKの初期化
+### 2. Amplifyのサンドボックス立ち上げ
 
 ```bash
-npm run cdk:synth
+npx ampx sandbox
 ```
 
 ### 3. インフラストラクチャのデプロイ
 
-```bash
-npm run cdk:deploy
-```
+以下記事の「2. Amplify Gen2でのデプロイ設定手順」を参照
+
+[Amplify Gen2でのデプロイを簡単にやってみよう！](https://benjamin.co.jp/blog/technologies/amplify-gen2-deploy-method/)
 
 ### 4. 環境変数の設定
+.env-sampleを.envにし、アクセスキーやAPI Gateway URLを記載する
 
-デプロイ後、出力されたAPI Gateway URLを環境変数に設定：
-
-```bash
-export VITE_API_URL="https://your-api-gateway-url.amazonaws.com"
-```
 
 ### 5. アプリケーションの起動
 
@@ -173,18 +169,6 @@ npm run build
 npm run lint
 ```
 
-### CDK開発
-
-```bash
-# スタックの合成
-npm run cdk:synth
-
-# デプロイ
-npm run cdk:deploy
-
-# スタックの削除
-npm run cdk:destroy
-```
 
 ## セキュリティ
 
@@ -199,6 +183,7 @@ MIT License
 ## 貢献
 
 プルリクエストやイシューの報告を歓迎します。
+
 ## サポート
 
 問題が発生した場合は、GitHubのイシューを作成してください。
