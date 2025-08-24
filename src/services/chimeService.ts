@@ -53,11 +53,11 @@ export interface StartTranscriptionRequest {
 }
 
 export class ChimeService {
-  private client: ChimeSDKMeetings;
+  // private client: ChimeSDKMeetings;
 
-  constructor(region: string = 'us-east-1') {
-    this.client = new ChimeSDKMeetings({ region });
-  }
+  // constructor(region: string = 'us-east-1') {
+  //   this.client = new ChimeSDKMeetings({ region });
+  // }
 
   // ミーティング作成
   async createMeeting(request: CreateMeetingRequest): Promise<{ meetingId: string; meeting: Meeting }> {
