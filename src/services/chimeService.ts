@@ -1,4 +1,4 @@
-import { ChimeSDKMeetings } from '@aws-sdk/client-chime-sdk-meetings';
+// import { ChimeSDKMeetings } from '@aws-sdk/client-chime-sdk-meetings';
 
 // API GatewayのベースURL（デプロイ後に更新）
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://cfcen7aak6.execute-api.ap-northeast-1.amazonaws.com/prod/';
