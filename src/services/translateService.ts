@@ -61,7 +61,7 @@ export const translateText = async (
       translatedText: response.TranslatedText || '',
       sourceLanguage: response.SourceLanguageCode || 'auto',
       targetLanguage: response.TargetLanguageCode || targetLanguage,
-      confidence: response.AppliedSettings?.AppliedTerminologies?.[0]?.Name ? 0.9 : undefined,
+      confidence: response.AppliedTerminologies?.length ? 0.9 : undefined,
     };
   } catch (error) {
     console.error('Translation error:', error);

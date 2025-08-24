@@ -12,7 +12,7 @@ import {
   getLanguageName,
   detectLanguage 
 } from '../services/translateService';
-import type { TranslationResult, LanguageOption } from '../services/translateService';
+import type { TranslationResult } from '../services/translateService';
 import './AudioTranscription.css';
 
 // Web Speech APIの型定義
@@ -58,7 +58,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
   const meetingSessionRef = useRef<DefaultMeetingSession | null>(null);
   const audioElementRef = useRef<HTMLAudioElement>(null);
   const transcriptionTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const recognitionRef = useRef<SpeechRecognition | null>(null);
+  const recognitionRef = useRef<any | null>(null);
   const isListeningRef = useRef<boolean>(false);
 
   // ミーティングセッションの設定
@@ -198,7 +198,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
       isListeningRef.current = true;
     };
     
-    recognition.onresult = (event) => {
+    recognition.onresult = (event: any) => {
       let finalTranscript = '';
       
       for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -227,7 +227,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
       }
     };
     
-    recognition.onerror = (event) => {
+    recognition.onerror = (event: any) => {
       console.error('Speech recognition error:', event.error);
       if (event.error === 'no-speech') {
         // 音声が検出されない場合は無視
@@ -251,28 +251,6 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
     };
     
     return recognition;
-  };
-
-  // 音声レベルに基づいてテキストを生成（擬似的な音声認識）
-  const generateSpeechText = (volume: number): string => {
-    const phrases = [
-      'こんにちは、お元気ですか？',
-      '今日の会議について話しましょう',
-      'プロジェクトの進捗状況を確認したいです',
-      '新しいアイデアについて議論しましょう',
-      '音声入力が正常に動作しています',
-      'Chime SDKの機能をテストしています',
-      '翻訳機能も利用できます',
-      'リアルタイムで文字起こしが行われています',
-      'マイクのテストを行っています',
-      '音声品質を確認してください',
-      '会議の準備はできていますか？',
-      '参加者の皆さん、聞こえますか？'
-    ];
-    
-    // 音量レベルに基づいてランダムにフレーズを選択
-    const index = Math.floor(volume * phrases.length);
-    return phrases[Math.min(index, phrases.length - 1)];
   };
 
   // テキストを翻訳する
