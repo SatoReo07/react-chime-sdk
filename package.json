@@ -1,5 +1,5 @@
 {
-  "name": "react-transcribe",
+  "name": "react-chime-cdk",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -7,11 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "cdk": "cdk",
-    "cdk:deploy": "cdk deploy",
-    "cdk:destroy": "cdk destroy",
-    "cdk:synth": "cdk synth"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@aws-sdk/client-chime-sdk-meetings": "^3.864.0",
