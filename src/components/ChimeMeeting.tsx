@@ -1,7 +1,23 @@
+// 修正後
 import React, { useState, useEffect } from 'react';
-import ChimeService, { Meeting, Attendee } from '../services/chimeService';
+// import type { Attendee } from 'amazon-chime-sdk-js';
+import ChimeService from '../services/chimeService';
 import AudioTranscription from './AudioTranscription';
 import './ChimeMeeting.css';
+
+// 型定義を追加
+interface Meeting {
+  MeetingId: string;
+  ExternalMeetingId: string;
+  MediaRegion: string;
+  MediaPlacement?: any;
+}
+
+interface Attendee {
+  AttendeeId: string;
+  ExternalUserId: string;
+  JoinToken: string;
+}
 
 const ChimeMeeting: React.FC = () => {
   const [chimeService] = useState(() => new ChimeService());
