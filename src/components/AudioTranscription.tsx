@@ -8,19 +8,18 @@ import {
 } from 'amazon-chime-sdk-js';
 import { 
   translateText, 
-  TranslationResult, 
-  LanguageOption, 
   SUPPORTED_LANGUAGES,
   getLanguageName,
   detectLanguage 
 } from '../services/translateService';
+import type { TranslationResult, LanguageOption } from '../services/translateService';
 import './AudioTranscription.css';
 
 // Web Speech APIの型定義
 declare global {
   interface Window {
-    SpeechRecognition: typeof SpeechRecognition;
-    webkitSpeechRecognition: typeof SpeechRecognition;
+    SpeechRecognition: any;
+    webkitSpeechRecognition: any;
   }
 }
 
