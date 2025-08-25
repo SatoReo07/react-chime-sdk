@@ -1,9 +1,9 @@
 {
   "version": "1.4",
   "custom": {
-    "invokeBedrockFunctionName": "amplify-reactchimecdk-kim-createmeetinglambda92999-QRFQTMEKdIdn",
-    "joinMeetingFunctionName": "amplify-reactchimecdk-kim-joinmeetinglambda2027AEF-DxYXBLPIClAn",
-    "startTranscriptionFunctionName": "amplify-reactchimecdk-kim-starttranscriptionlambda-LvCSPNvJ5D4j",
-    "apiGatewayUrl": "https://f7n8a0c60k.execute-api.ap-northeast-1.amazonaws.com/prod/"
+    "invokeBedrockFunctionName": "amplify-reactchimecdk-kim-createmeetinglambda92999-JHoBPKeD8H1n",
+    "joinMeetingFunctionName": "amplify-reactchimecdk-kim-joinmeetinglambda2027AEF-Xeo87iK5cnUE",
+    "startTranscriptionFunctionName": "amplify-reactchimecdk-kim-starttranscriptionlambda-ioqQwict3WKp",
+    "apiGatewayUrl": "https://xjtcsc8k6b.execute-api.ap-northeast-1.amazonaws.com/prod/"
   }
 }
