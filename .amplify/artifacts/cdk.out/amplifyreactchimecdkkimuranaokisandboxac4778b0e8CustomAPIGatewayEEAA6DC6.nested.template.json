@@ -1,0 +1,1174 @@
+{
+ "Description": "{\"createdOn\":\"Mac\",\"createdBy\":\"AmplifySandbox\",\"createdWith\":\"1.16.1\",\"stackType\":\"custom\",\"metadata\":{}}",
+ "Resources": {
+  "CustomAPIGatewayChimeApi7F433E18": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Description": "API for managing Chime meetings and transcription",
+    "Name": "Chime Meeting API",
+    "Tags": [
+     {
+      "Key": "amplify:deployment-type",
+      "Value": "sandbox"
+     },
+     {
+      "Key": "created-by",
+      "Value": "amplify"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApiCloudWatchRole57CD75C3": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "apigateway.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
+       ]
+      ]
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "amplify:deployment-type",
+      "Value": "sandbox"
+     },
+     {
+      "Key": "created-by",
+      "Value": "amplify"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/CloudWatchRole/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApiAccountBF203D1B": {
+   "Type": "AWS::ApiGateway::Account",
+   "Properties": {
+    "CloudWatchRoleArn": {
+     "Fn::GetAtt": [
+      "CustomAPIGatewayChimeApiCloudWatchRole57CD75C3",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "CustomAPIGatewayChimeApi7F433E18"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Account"
+   }
+  },
+  "CustomAPIGatewayChimeApiDeploymentFB15F3C9d2b038aa9284551ad79b2e6757f29dc9": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "API for managing Chime meetings and transcription",
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "DependsOn": [
+    "CustomAPIGatewayChimeApimeetingsmeetingIdOPTIONSC2339A17",
+    "CustomAPIGatewayChimeApimeetingsmeetingId4228DCD0",
+    "CustomAPIGatewayChimeApimeetingsmeetingIdtranscriptionOPTIONSE1E36CCB",
+    "CustomAPIGatewayChimeApimeetingsmeetingIdtranscriptionPOST4C4F0019",
+    "CustomAPIGatewayChimeApimeetingsmeetingIdtranscriptionB0311D65",
+    "CustomAPIGatewayChimeApimeetingsjoinOPTIONSBAF0C93C",
+    "CustomAPIGatewayChimeApimeetingsjoinPOST40C0E5DF",
+    "CustomAPIGatewayChimeApimeetingsjoinB87462E5",
+    "CustomAPIGatewayChimeApimeetingsOPTIONS49464F7A",
+    "CustomAPIGatewayChimeApimeetingsPOSTF74E6500",
+    "CustomAPIGatewayChimeApimeetings8FAE4440",
+    "CustomAPIGatewayChimeApiOPTIONS9FCEEE0F"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Deployment/Resource",
+    "aws:cdk:do-not-refactor": true
+   }
+  },
+  "CustomAPIGatewayChimeApiDeploymentStageprod8804C42C": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "CustomAPIGatewayChimeApiDeploymentFB15F3C9d2b038aa9284551ad79b2e6757f29dc9"
+    },
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    },
+    "StageName": "prod",
+    "Tags": [
+     {
+      "Key": "amplify:deployment-type",
+      "Value": "sandbox"
+     },
+     {
+      "Key": "created-by",
+      "Value": "amplify"
+     }
+    ]
+   },
+   "DependsOn": [
+    "CustomAPIGatewayChimeApiAccountBF203D1B"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/DeploymentStage.prod/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApiOPTIONS9FCEEE0F": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "CustomAPIGatewayChimeApi7F433E18",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/OPTIONS/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetings8FAE4440": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "CustomAPIGatewayChimeApi7F433E18",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "meetings",
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsOPTIONS49464F7A": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "CustomAPIGatewayChimeApimeetings8FAE4440"
+    },
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/OPTIONS/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsPOSTApiPermissionamplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiC373BEA1POSTmeetingsA94C4C49": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Ref": "referencetoamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionNestedStackfunctionNestedStackResource4D17EFCCOutputsamplifyreactchimecdkkimuranaokisandboxac4778b0e8functioncreatemeetinglambdaF3B76EDDArn"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:",
+       {
+        "Ref": "AWS::Region"
+       },
+       ":",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "CustomAPIGatewayChimeApi7F433E18"
+       },
+       "/",
+       {
+        "Ref": "CustomAPIGatewayChimeApiDeploymentStageprod8804C42C"
+       },
+       "/POST/meetings"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/POST/ApiPermission.amplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiC373BEA1.POST..meetings"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsPOSTApiPermissionTestamplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiC373BEA1POSTmeetings5C670DE8": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Ref": "referencetoamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionNestedStackfunctionNestedStackResource4D17EFCCOutputsamplifyreactchimecdkkimuranaokisandboxac4778b0e8functioncreatemeetinglambdaF3B76EDDArn"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:",
+       {
+        "Ref": "AWS::Region"
+       },
+       ":",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "CustomAPIGatewayChimeApi7F433E18"
+       },
+       "/test-invoke-stage/POST/meetings"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/POST/ApiPermission.Test.amplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiC373BEA1.POST..meetings"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsPOSTF74E6500": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:",
+        {
+         "Ref": "AWS::Region"
+        },
+        ":lambda:path/2015-03-31/functions/",
+        {
+         "Ref": "referencetoamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionNestedStackfunctionNestedStackResource4D17EFCCOutputsamplifyreactchimecdkkimuranaokisandboxac4778b0e8functioncreatemeetinglambdaF3B76EDDArn"
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "CustomAPIGatewayChimeApimeetings8FAE4440"
+    },
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/POST/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsjoinB87462E5": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "CustomAPIGatewayChimeApimeetings8FAE4440"
+    },
+    "PathPart": "join",
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/join/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsjoinOPTIONSBAF0C93C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "CustomAPIGatewayChimeApimeetingsjoinB87462E5"
+    },
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/join/OPTIONS/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsjoinPOSTApiPermissionamplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiC373BEA1POSTmeetingsjoin810FD3C0": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Ref": "referencetoamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionNestedStackfunctionNestedStackResource4D17EFCCOutputsamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionjoinmeetinglambdaEF6AE5FEArn"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:",
+       {
+        "Ref": "AWS::Region"
+       },
+       ":",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "CustomAPIGatewayChimeApi7F433E18"
+       },
+       "/",
+       {
+        "Ref": "CustomAPIGatewayChimeApiDeploymentStageprod8804C42C"
+       },
+       "/POST/meetings/join"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/join/POST/ApiPermission.amplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiC373BEA1.POST..meetings.join"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsjoinPOSTApiPermissionTestamplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiC373BEA1POSTmeetingsjoin76D89C7F": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Ref": "referencetoamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionNestedStackfunctionNestedStackResource4D17EFCCOutputsamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionjoinmeetinglambdaEF6AE5FEArn"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:",
+       {
+        "Ref": "AWS::Region"
+       },
+       ":",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "CustomAPIGatewayChimeApi7F433E18"
+       },
+       "/test-invoke-stage/POST/meetings/join"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/join/POST/ApiPermission.Test.amplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiC373BEA1.POST..meetings.join"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsjoinPOST40C0E5DF": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:",
+        {
+         "Ref": "AWS::Region"
+        },
+        ":lambda:path/2015-03-31/functions/",
+        {
+         "Ref": "referencetoamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionNestedStackfunctionNestedStackResource4D17EFCCOutputsamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionjoinmeetinglambdaEF6AE5FEArn"
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "CustomAPIGatewayChimeApimeetingsjoinB87462E5"
+    },
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/join/POST/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsmeetingId4228DCD0": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "CustomAPIGatewayChimeApimeetings8FAE4440"
+    },
+    "PathPart": "{meetingId}",
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/{meetingId}/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsmeetingIdOPTIONSC2339A17": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "CustomAPIGatewayChimeApimeetingsmeetingId4228DCD0"
+    },
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/{meetingId}/OPTIONS/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsmeetingIdtranscriptionB0311D65": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "CustomAPIGatewayChimeApimeetingsmeetingId4228DCD0"
+    },
+    "PathPart": "transcription",
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/{meetingId}/transcription/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsmeetingIdtranscriptionOPTIONSE1E36CCB": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "CustomAPIGatewayChimeApimeetingsmeetingIdtranscriptionB0311D65"
+    },
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/{meetingId}/transcription/OPTIONS/Resource"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsmeetingIdtranscriptionPOSTApiPermissionamplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiC373BEA1POSTmeetingsmeetingIdtranscriptionFD1E4AC1": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Ref": "referencetoamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionNestedStackfunctionNestedStackResource4D17EFCCOutputsamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionstarttranscriptionlambda7AC3E3ECArn"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:",
+       {
+        "Ref": "AWS::Region"
+       },
+       ":",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "CustomAPIGatewayChimeApi7F433E18"
+       },
+       "/",
+       {
+        "Ref": "CustomAPIGatewayChimeApiDeploymentStageprod8804C42C"
+       },
+       "/POST/meetings/*/transcription"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/{meetingId}/transcription/POST/ApiPermission.amplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiC373BEA1.POST..meetings.{meetingId}.transcription"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsmeetingIdtranscriptionPOSTApiPermissionTestamplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiC373BEA1POSTmeetingsmeetingIdtranscription56A09E6F": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Ref": "referencetoamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionNestedStackfunctionNestedStackResource4D17EFCCOutputsamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionstarttranscriptionlambda7AC3E3ECArn"
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:",
+       {
+        "Ref": "AWS::Region"
+       },
+       ":",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "CustomAPIGatewayChimeApi7F433E18"
+       },
+       "/test-invoke-stage/POST/meetings/*/transcription"
+      ]
+     ]
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/{meetingId}/transcription/POST/ApiPermission.Test.amplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiC373BEA1.POST..meetings.{meetingId}.transcription"
+   }
+  },
+  "CustomAPIGatewayChimeApimeetingsmeetingIdtranscriptionPOST4C4F0019": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":apigateway:",
+        {
+         "Ref": "AWS::Region"
+        },
+        ":lambda:path/2015-03-31/functions/",
+        {
+         "Ref": "referencetoamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionNestedStackfunctionNestedStackResource4D17EFCCOutputsamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionstarttranscriptionlambda7AC3E3ECArn"
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "CustomAPIGatewayChimeApimeetingsmeetingIdtranscriptionB0311D65"
+    },
+    "RestApiId": {
+     "Ref": "CustomAPIGatewayChimeApi7F433E18"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CustomAPIGateway/ChimeApi/Default/meetings/{meetingId}/transcription/POST/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/1WNSY7CQAxFz8K+Ykg2vWbYMigcoGWqDBhqiGJXRyjK3VshIMHK77+vL1dQlSUsZthJYd298HyCfkei5I6K9m6wk98eG76gUocP6GsSXTZs1uf4gUtrU45qNtT49AgUdbQf6ah4odFNUJOk3FpaoZDZkl6TG8sXvdvXkycPhjFAXyc/6eRpMB7DySGsz/FAbWARTnH4mu+zNlkHE5MjuMn8r6qg/IFydhPmos1RORDU0/0H+P1njw4BAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/CustomAPIGateway/CDKMetadata/Default"
+   },
+   "Condition": "CDKMetadataAvailable"
+  }
+ },
+ "Outputs": {
+  "CustomAPIGatewayChimeApiEndpoint89B06066": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "CustomAPIGatewayChimeApi7F433E18"
+      },
+      ".execute-api.",
+      {
+       "Ref": "AWS::Region"
+      },
+      ".",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "CustomAPIGatewayChimeApiDeploymentStageprod8804C42C"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "CustomAPIGatewayApiGatewayUrlCB6FE7B1": {
+   "Description": "API Gateway URL",
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "CustomAPIGatewayChimeApi7F433E18"
+      },
+      ".execute-api.",
+      {
+       "Ref": "AWS::Region"
+      },
+      ".",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "CustomAPIGatewayChimeApiDeploymentStageprod8804C42C"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "amplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApi86BC43C9Ref": {
+   "Value": {
+    "Ref": "CustomAPIGatewayChimeApi7F433E18"
+   }
+  },
+  "amplifyreactchimecdkkimuranaokisandboxac4778b0e8CustomAPIGatewayChimeApiDeploymentStageprod542651A0Ref": {
+   "Value": {
+    "Ref": "CustomAPIGatewayChimeApiDeploymentStageprod8804C42C"
+   }
+  }
+ },
+ "Conditions": {
+  "CDKMetadataAvailable": {
+   "Fn::Or": [
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "af-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-3"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-4"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-northwest-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-2"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "il-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "sa-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Equals": [
+      {
+       "Ref": "AWS::Region"
+      },
+      "us-west-2"
+     ]
+    }
+   ]
+  }
+ },
+ "Parameters": {
+  "referencetoamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionNestedStackfunctionNestedStackResource4D17EFCCOutputsamplifyreactchimecdkkimuranaokisandboxac4778b0e8functioncreatemeetinglambdaF3B76EDDArn": {
+   "Type": "String"
+  },
+  "referencetoamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionNestedStackfunctionNestedStackResource4D17EFCCOutputsamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionjoinmeetinglambdaEF6AE5FEArn": {
+   "Type": "String"
+  },
+  "referencetoamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionNestedStackfunctionNestedStackResource4D17EFCCOutputsamplifyreactchimecdkkimuranaokisandboxac4778b0e8functionstarttranscriptionlambda7AC3E3ECArn": {
+   "Type": "String"
+  }
+ }
+}

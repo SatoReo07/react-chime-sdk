@@ -10,6 +10,7 @@ const backend = defineBackend({
   createMeetingFunction,
   joinMeetingFunction,
   startTranscriptionFunction,
+  
 });
 
 
@@ -47,5 +48,6 @@ backend.addOutput({
       invokeBedrockFunctionName: backend.createMeetingFunction.resources.lambda.functionName,
       joinMeetingFunctionName: backend.joinMeetingFunction.resources.lambda.functionName,
       startTranscriptionFunctionName: backend.startTranscriptionFunction.resources.lambda.functionName,
+      apiGatewayUrl: apigateway.api.url,
   },
 });

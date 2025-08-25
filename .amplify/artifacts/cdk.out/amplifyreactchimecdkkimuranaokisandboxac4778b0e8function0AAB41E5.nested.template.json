@@ -1,0 +1,754 @@
+{
+ "Description": "{\"createdOn\":\"Mac\",\"createdBy\":\"AmplifySandbox\",\"createdWith\":\"1.14.1\",\"stackType\":\"function-Lambda\",\"metadata\":{}}",
+ "Resources": {
+  "createmeetinglambdaServiceRoleEDD393FC": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "amplify:deployment-type",
+      "Value": "sandbox"
+     },
+     {
+      "Key": "amplify:friendly-name",
+      "Value": "create-meeting"
+     },
+     {
+      "Key": "created-by",
+      "Value": "amplify"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/function/create-meeting-lambda/ServiceRole/Resource"
+   }
+  },
+  "createmeetinglambdaServiceRoleDefaultPolicy770C42F2": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "chime:CreateMeeting",
+        "chime:CreateAttendee",
+        "chime:StartMeetingTranscription",
+        "chime:StopMeetingTranscription",
+        "chime:DeleteMeeting",
+        "chime:ListMeetings",
+        "chime:GetMeeting",
+        "chime:ListAttendees",
+        "chime:GetAttendee"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "createmeetinglambdaServiceRoleDefaultPolicy770C42F2",
+    "Roles": [
+     {
+      "Ref": "createmeetinglambdaServiceRoleEDD393FC"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/function/create-meeting-lambda/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "createmeetinglambda92999CD2": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Architectures": [
+     "x86_64"
+    ],
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "1104dff6f1b89828ef0a4cc8fa075e64649d470437c2c58f7df726bf8f99264b.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "AMPLIFY_SSM_ENV_CONFIG": "{}"
+     }
+    },
+    "EphemeralStorage": {
+     "Size": 512
+    },
+    "Handler": "index.handler",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "createmeetinglambdaServiceRoleEDD393FC",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Tags": [
+     {
+      "Key": "amplify:deployment-type",
+      "Value": "sandbox"
+     },
+     {
+      "Key": "amplify:friendly-name",
+      "Value": "create-meeting"
+     },
+     {
+      "Key": "created-by",
+      "Value": "amplify"
+     }
+    ],
+    "Timeout": 300
+   },
+   "DependsOn": [
+    "createmeetinglambdaServiceRoleDefaultPolicy770C42F2",
+    "createmeetinglambdaServiceRoleEDD393FC"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/function/create-meeting-lambda/Resource",
+    "aws:asset:path": "asset.1104dff6f1b89828ef0a4cc8fa075e64649d470437c2c58f7df726bf8f99264b",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "joinmeetinglambdaServiceRole0C480D6A": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "amplify:deployment-type",
+      "Value": "sandbox"
+     },
+     {
+      "Key": "amplify:friendly-name",
+      "Value": "join-meeting"
+     },
+     {
+      "Key": "created-by",
+      "Value": "amplify"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/function/join-meeting-lambda/ServiceRole/Resource"
+   }
+  },
+  "joinmeetinglambdaServiceRoleDefaultPolicy5115652F": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "chime:CreateMeeting",
+        "chime:CreateAttendee",
+        "chime:StartMeetingTranscription",
+        "chime:StopMeetingTranscription",
+        "chime:DeleteMeeting",
+        "chime:ListMeetings",
+        "chime:GetMeeting",
+        "chime:ListAttendees",
+        "chime:GetAttendee"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "joinmeetinglambdaServiceRoleDefaultPolicy5115652F",
+    "Roles": [
+     {
+      "Ref": "joinmeetinglambdaServiceRole0C480D6A"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/function/join-meeting-lambda/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "joinmeetinglambda2027AEF4": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Architectures": [
+     "x86_64"
+    ],
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "6c047c430359597d7ab4ab3d472242cba3a929f934687a9ff6eee93f1e76b858.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "AMPLIFY_SSM_ENV_CONFIG": "{}"
+     }
+    },
+    "EphemeralStorage": {
+     "Size": 512
+    },
+    "Handler": "index.handler",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "joinmeetinglambdaServiceRole0C480D6A",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Tags": [
+     {
+      "Key": "amplify:deployment-type",
+      "Value": "sandbox"
+     },
+     {
+      "Key": "amplify:friendly-name",
+      "Value": "join-meeting"
+     },
+     {
+      "Key": "created-by",
+      "Value": "amplify"
+     }
+    ],
+    "Timeout": 300
+   },
+   "DependsOn": [
+    "joinmeetinglambdaServiceRoleDefaultPolicy5115652F",
+    "joinmeetinglambdaServiceRole0C480D6A"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/function/join-meeting-lambda/Resource",
+    "aws:asset:path": "asset.6c047c430359597d7ab4ab3d472242cba3a929f934687a9ff6eee93f1e76b858",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "starttranscriptionlambdaServiceRole8E7DDC4B": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ],
+    "Tags": [
+     {
+      "Key": "amplify:deployment-type",
+      "Value": "sandbox"
+     },
+     {
+      "Key": "amplify:friendly-name",
+      "Value": "start-transcription"
+     },
+     {
+      "Key": "created-by",
+      "Value": "amplify"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/function/start-transcription-lambda/ServiceRole/Resource"
+   }
+  },
+  "starttranscriptionlambdaServiceRoleDefaultPolicy7BEEFD57": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "chime:CreateMeeting",
+        "chime:CreateAttendee",
+        "chime:StartMeetingTranscription",
+        "chime:StopMeetingTranscription",
+        "chime:DeleteMeeting",
+        "chime:ListMeetings",
+        "chime:GetMeeting",
+        "chime:ListAttendees",
+        "chime:GetAttendee"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "starttranscriptionlambdaServiceRoleDefaultPolicy7BEEFD57",
+    "Roles": [
+     {
+      "Ref": "starttranscriptionlambdaServiceRole8E7DDC4B"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/function/start-transcription-lambda/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "starttranscriptionlambda670C63B0": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Architectures": [
+     "x86_64"
+    ],
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
+     },
+     "S3Key": "80259dd2ad5b30a4ebfae8cf155a76e81c3cfc8e3470cd81dc8c147deb566d96.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "AMPLIFY_SSM_ENV_CONFIG": "{}"
+     }
+    },
+    "EphemeralStorage": {
+     "Size": 512
+    },
+    "Handler": "index.handler",
+    "MemorySize": 512,
+    "Role": {
+     "Fn::GetAtt": [
+      "starttranscriptionlambdaServiceRole8E7DDC4B",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs20.x",
+    "Tags": [
+     {
+      "Key": "amplify:deployment-type",
+      "Value": "sandbox"
+     },
+     {
+      "Key": "amplify:friendly-name",
+      "Value": "start-transcription"
+     },
+     {
+      "Key": "created-by",
+      "Value": "amplify"
+     }
+    ],
+    "Timeout": 300
+   },
+   "DependsOn": [
+    "starttranscriptionlambdaServiceRoleDefaultPolicy7BEEFD57",
+    "starttranscriptionlambdaServiceRole8E7DDC4B"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/function/start-transcription-lambda/Resource",
+    "aws:asset:path": "asset.80259dd2ad5b30a4ebfae8cf155a76e81c3cfc8e3470cd81dc8c147deb566d96",
+    "aws:asset:is-bundled": true,
+    "aws:asset:property": "Code"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/zWOwQqDMBBEv8X7um300HMVepSiHyBrXCUaE3BjpYj/XlR6ejOHeUyCiVJ4j2iVWLdjbE2DW8ESuK0C6RFolXqzNDUt1c63PAgWJ16L08F4B4Ym3EpvGfLOnXx7a/T3qFfaQdKaRDgIPg+ApJgteuSQkTBcesw795fuULL4ZdYM56AK1BvX73BcwEFunyRB9UAVDWJMPC8umImxvPgD7yKYmdUAAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "amplify-reactchimecdk-kimuranaoki-sandbox-ac4778b0e8/function/CDKMetadata/Default"
+   },
+   "Condition": "CDKMetadataAvailable"
+  }
+ },
+ "Conditions": {
+  "CDKMetadataAvailable": {
+   "Fn::Or": [
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "af-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-northeast-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-south-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-3"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ap-southeast-4"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "ca-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "cn-northwest-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-central-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-north-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-south-2"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Or": [
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "eu-west-3"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "il-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-central-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "me-south-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "sa-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-1"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-east-2"
+       ]
+      },
+      {
+       "Fn::Equals": [
+        {
+         "Ref": "AWS::Region"
+        },
+        "us-west-1"
+       ]
+      }
+     ]
+    },
+    {
+     "Fn::Equals": [
+      {
+       "Ref": "AWS::Region"
+      },
+      "us-west-2"
+     ]
+    }
+   ]
+  }
+ },
+ "Outputs": {
+  "amplifyreactchimecdkkimuranaokisandboxac4778b0e8functioncreatemeetinglambdaF3B76EDDRef": {
+   "Value": {
+    "Ref": "createmeetinglambda92999CD2"
+   }
+  },
+  "amplifyreactchimecdkkimuranaokisandboxac4778b0e8functionjoinmeetinglambdaEF6AE5FERef": {
+   "Value": {
+    "Ref": "joinmeetinglambda2027AEF4"
+   }
+  },
+  "amplifyreactchimecdkkimuranaokisandboxac4778b0e8functionstarttranscriptionlambda7AC3E3ECRef": {
+   "Value": {
+    "Ref": "starttranscriptionlambda670C63B0"
+   }
+  },
+  "amplifyreactchimecdkkimuranaokisandboxac4778b0e8functioncreatemeetinglambdaF3B76EDDArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "createmeetinglambda92999CD2",
+     "Arn"
+    ]
+   }
+  },
+  "amplifyreactchimecdkkimuranaokisandboxac4778b0e8functionjoinmeetinglambdaEF6AE5FEArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "joinmeetinglambda2027AEF4",
+     "Arn"
+    ]
+   }
+  },
+  "amplifyreactchimecdkkimuranaokisandboxac4778b0e8functionstarttranscriptionlambda7AC3E3ECArn": {
+   "Value": {
+    "Fn::GetAtt": [
+     "starttranscriptionlambda670C63B0",
+     "Arn"
+    ]
+   }
+  }
+ }
+}
