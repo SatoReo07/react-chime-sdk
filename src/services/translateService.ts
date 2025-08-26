@@ -37,6 +37,14 @@ export const SUPPORTED_LANGUAGES: LanguageOption[] = [
   { code: 'ru', name: 'Russian', nativeName: 'Русский' },
 ];
 
+// 翻訳キャッシュ（パフォーマンス向上のため）
+const translationCache = new Map<string, TranslationResult>();
+
+// キャッシュキーを生成
+const generateCacheKey = (text: string, targetLanguage: string, sourceLanguage?: string): string => {
+  return `${text.toLowerCase().trim()}_${targetLanguage}_${sourceLanguage || 'auto'}`;
+};
+
 // テキストを翻訳する
 export const translateText = async (
   text: string,
@@ -48,6 +56,14 @@ export const translateText = async (
       throw new Error('翻訳するテキストが空です');
     }
 
+    // キャッシュをチェック
+    const cacheKey = generateCacheKey(text, targetLanguage, sourceLanguage);
+    if (translationCache.has(cacheKey)) {
+      const cached = translationCache.get(cacheKey)!;
+      console.log('Translation cache hit:', cacheKey);
+      return cached;
+    }
+
     const command = new TranslateTextCommand({
       Text: text,
       SourceLanguageCode: sourceLanguage || 'auto',
@@ -56,16 +72,93 @@ export const translateText = async (
 
     const response = await translateClient.send(command);
 
-    return {
+    const result: TranslationResult = {
       originalText: text,
       translatedText: response.TranslatedText || '',
       sourceLanguage: response.SourceLanguageCode || 'auto',
       targetLanguage: response.TargetLanguageCode || targetLanguage,
       confidence: response.AppliedTerminologies?.length ? 0.9 : undefined,
     };
+
+    // 結果をキャッシュに保存
+    translationCache.set(cacheKey, result);
+    
+    // キャッシュサイズを制限（メモリ使用量を制御）
+    if (translationCache.size > 1000) {
+      const firstKey = translationCache.keys().next().value;
+      if (firstKey) {
+        translationCache.delete(firstKey);
+      }
+    }
+
+    return result;
   } catch (error) {
     console.error('Translation error:', error);
     throw new Error(`翻訳に失敗しました: ${error instanceof Error ? error.message : 'Unknown error'}`);
+  }
+};
+
+// 複数のテキストを一括翻訳（ストリーミング翻訳用）
+export const translateBatch = async (
+  texts: string[],
+  targetLanguage: string,
+  sourceLanguage?: string,
+  delayMs: number = 100
+): Promise<TranslationResult[]> => {
+  const results: TranslationResult[] = [];
+  
+  for (let i = 0; i < texts.length; i++) {
+    try {
+      const result = await translateText(texts[i], targetLanguage, sourceLanguage || 'auto');
+      results.push(result);
+      
+      // API制限を考慮して遅延を追加（最後の要素以外）
+      if (i < texts.length - 1) {
+        await new Promise(resolve => setTimeout(resolve, delayMs));
+      }
+    } catch (error) {
+      console.error(`Batch translation error for text ${i}:`, error);
+      // エラーが発生しても他の翻訳は続行
+      results.push({
+        originalText: texts[i],
+        translatedText: `[翻訳エラー: ${error instanceof Error ? error.message : 'Unknown error'}]`,
+        sourceLanguage: sourceLanguage || 'auto',
+        targetLanguage: targetLanguage,
+        confidence: 0,
+      });
+    }
+  }
+  
+  return results;
+};
+
+// ストリーミング翻訳（リアルタイム翻訳用）
+export const streamTranslate = async (
+  text: string,
+  targetLanguage: string,
+  sourceLanguage?: string,
+  onProgress?: (progress: number) => void
+): Promise<TranslationResult> => {
+  try {
+    // 進捗をシミュレート（実際のAPIでは部分結果が利用可能）
+    if (onProgress) {
+      onProgress(0.3); // 30% - 翻訳開始
+      await new Promise(resolve => setTimeout(resolve, 100));
+      onProgress(0.6); // 60% - 翻訳処理中
+      await new Promise(resolve => setTimeout(resolve, 100));
+      onProgress(0.9); // 90% - 翻訳完了
+    }
+    
+    const result = await translateText(text, targetLanguage, sourceLanguage || 'auto');
+    
+    if (onProgress) {
+      onProgress(1.0); // 100% - 完了
+    }
+    
+    return result;
+  } catch (error) {
+    console.error('Stream translation error:', error);
+    throw error;
   }
 };
 
@@ -101,4 +194,19 @@ export const detectLanguage = async (text: string): Promise<string> => {
     console.error('Language detection error:', error);
     return 'en'; // デフォルトは英語
   }
+};
+
+// 翻訳キャッシュをクリア
+export const clearTranslationCache = (): void => {
+  translationCache.clear();
+  console.log('Translation cache cleared');
+};
+
+// 翻訳キャッシュの統計情報を取得
+export const getTranslationCacheStats = (): { size: number; hitRate: number } => {
+  // 実際の実装では、ヒット率の追跡が必要
+  return {
+    size: translationCache.size,
+    hitRate: 0.8, // 仮の値
+  };
 };

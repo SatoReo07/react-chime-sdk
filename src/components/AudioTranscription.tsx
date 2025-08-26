@@ -39,6 +39,7 @@ interface TranscriptionSegment {
   translation?: TranslationResult;
   isTranslating?: boolean;
   confidence?: number;
+  partialText?: string; // 部分的なテキスト
 }
 
 const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
@@ -60,6 +61,20 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
   const transcriptionTimerRef = useRef<NodeJS.Timeout | null>(null);
   const recognitionRef = useRef<any | null>(null);
   const isListeningRef = useRef<boolean>(false);
+  const segmentsContainerRef = useRef<HTMLDivElement>(null);
+  const currentPartialSegmentRef = useRef<TranscriptionSegment | null>(null);
+
+  // 自動スクロール機能
+  const scrollToBottom = () => {
+    if (segmentsContainerRef.current) {
+      segmentsContainerRef.current.scrollTop = segmentsContainerRef.current.scrollHeight;
+    }
+  };
+
+  // 新しいセグメントが追加されたときに自動スクロール
+  useEffect(() => {
+    scrollToBottom();
+  }, [transcriptionSegments]);
 
   // ミーティングセッションの設定
   const createMeetingSession = async () => {
@@ -167,12 +182,6 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
         setError('このブラウザでは音声認識がサポートされていません。Chrome、Edge、Safariをお試しください。');
       }
       
-      // Chime SDKの音声レベル監視は削除（Web Speech APIのみ使用）
-      
-      // 手動テスト機能は削除（実際の音声認識のみ使用）
-      
-      // 定期的な監視メッセージは削除（実際の音声認識のみ使用）
-      
     } catch (error) {
       console.error('Error starting transcription:', error);
       setError(`文字起こし開始に失敗しました: ${error instanceof Error ? error.message : 'Unknown error'}`);
@@ -190,7 +199,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
     const recognition = new SpeechRecognition();
     
     recognition.continuous = true;
-    recognition.interimResults = false; // 中間結果は無効（最終結果のみ）
+    recognition.interimResults = true; // 中間結果を有効化
     recognition.lang = 'ja-JP'; // 日本語
     
     recognition.onstart = () => {
@@ -200,16 +209,29 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
     
     recognition.onresult = (event: any) => {
       let finalTranscript = '';
+      let interimTranscript = '';
       
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const transcript = event.results[i][0].transcript;
         if (event.results[i].isFinal) {
           finalTranscript += transcript;
+        } else {
+          interimTranscript += transcript;
         }
       }
       
-      // 最終結果がある場合のみ表示
+      // 部分的な結果がある場合、現在の部分セグメントを更新
+      if (interimTranscript && !finalTranscript) {
+        updatePartialSegment(interimTranscript);
+      }
+      
+      // 最終結果がある場合、新しいセグメントを追加
       if (finalTranscript) {
+        // 部分的なセグメントがあれば削除
+        if (currentPartialSegmentRef.current) {
+          removePartialSegment();
+        }
+        
         const speechSegment: TranscriptionSegment = {
           id: Date.now().toString(),
           text: `🗣️ "${finalTranscript}"`,
@@ -240,6 +262,11 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
       console.log('Speech recognition ended');
       isListeningRef.current = false;
       
+      // 部分的なセグメントがあれば削除
+      if (currentPartialSegmentRef.current) {
+        removePartialSegment();
+      }
+      
       // 自動的に再開（連続認識）
       if (isTranscribing) {
         setTimeout(() => {
@@ -253,9 +280,46 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
     return recognition;
   };
 
+  // 部分的なセグメントを更新
+  const updatePartialSegment = (partialText: string) => {
+    if (!currentPartialSegmentRef.current) {
+      // 新しい部分セグメントを作成
+      const partialSegment: TranscriptionSegment = {
+        id: `partial-${Date.now()}`,
+        text: `🗣️ "${partialText}"`,
+        speaker: 'ユーザー',
+        timestamp: new Date(),
+        isPartial: true,
+        partialText: partialText,
+      };
+      
+      currentPartialSegmentRef.current = partialSegment;
+      setTranscriptionSegments(prev => [...prev, partialSegment]);
+    } else {
+      // 既存の部分セグメントを更新
+      setTranscriptionSegments(prev => 
+        prev.map(s => 
+          s.id === currentPartialSegmentRef.current?.id
+            ? { ...s, text: `🗣️ "${partialText}"`, partialText: partialText }
+            : s
+        )
+      );
+    }
+  };
+
+  // 部分的なセグメントを削除
+  const removePartialSegment = () => {
+    if (currentPartialSegmentRef.current) {
+      setTranscriptionSegments(prev => 
+        prev.filter(s => s.id !== currentPartialSegmentRef.current?.id)
+      );
+      currentPartialSegmentRef.current = null;
+    }
+  };
+
   // テキストを翻訳する
   const translateSegment = async (segment: TranscriptionSegment): Promise<void> => {
-    if (!segment.text || segment.translation || segment.isTranslating) {
+    if (!segment.text || segment.translation || segment.isTranslating || segment.isPartial) {
       return;
     }
 
@@ -329,8 +393,6 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
     }
   };
 
-
-
   // ミーティングから退出
   const leaveMeeting = async () => {
     try {
@@ -346,6 +408,11 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
           recognitionRef.current.stop();
           recognitionRef.current = null;
           isListeningRef.current = false;
+        }
+        
+        // 部分的なセグメントをクリア
+        if (currentPartialSegmentRef.current) {
+          removePartialSegment();
         }
         
         await meetingSessionRef.current.audioVideo.stop();
@@ -373,7 +440,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
 
   return (
     <div className="audio-transcription">
-      <h3>音声通話 & 文字起こし & 翻訳</h3>
+      <h3>🎙️ リアルタイム音声認識 & 翻訳</h3>
       
       {error && <div className="error-message">{error}</div>}
       
@@ -382,7 +449,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
       
       {/* 翻訳設定 */}
       <div className="translation-settings">
-        <h4>翻訳設定</h4>
+        <h4>⚙️ 翻訳設定</h4>
         <div className="setting-group">
           <label>
             翻訳先言語:
@@ -416,31 +483,30 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
             disabled={isTranslating || transcriptionSegments.length === 0}
             className="secondary-button"
           >
-            {isTranslating ? '翻訳中...' : 'すべて翻訳'}
+            {isTranslating ? '🔄 翻訳中...' : '📝 すべて翻訳'}
           </button>
         </div>
-
       </div>
       
       {/* コントロールボタン */}
       <div className="controls">
         {!isJoined ? (
           <button onClick={joinMeeting} className="primary-button">
-            ミーティングに参加
+            🎯 ミーティングに参加
           </button>
         ) : (
           <div className="button-group">
             {!isTranscribing ? (
               <button onClick={startTranscription} className="primary-button">
-                文字起こし開始
+                🎙️ 文字起こし開始
               </button>
             ) : (
               <button disabled className="primary-button">
-                文字起こし中...
+                🔴 文字起こし中...
               </button>
             )}
             <button onClick={leaveMeeting} className="secondary-button">
-              ミーティング退出
+              🚪 ミーティング退出
             </button>
           </div>
         )}
@@ -451,27 +517,27 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
         <div className="status-item">
           <span className="label">参加状態:</span>
           <span className={`value ${isJoined ? 'active' : 'inactive'}`}>
-            {isJoined ? '参加中' : '未参加'}
+            {isJoined ? '✅ 参加中' : '❌ 未参加'}
           </span>
         </div>
         <div className="status-item">
           <span className="label">文字起こし:</span>
           <span className={`value ${isTranscribing ? 'active' : 'inactive'}`}>
-            {isTranscribing ? 'アクティブ' : '停止中'}
+            {isTranscribing ? '🎙️ アクティブ' : '⏸️ 停止中'}
           </span>
         </div>
         <div className="status-item">
           <span className="label">翻訳:</span>
           <span className={`value ${autoTranslate ? 'active' : 'inactive'}`}>
-            {autoTranslate ? '自動翻訳有効' : '手動翻訳'}
+            {autoTranslate ? '🌐 自動翻訳有効' : '📝 手動翻訳'}
           </span>
         </div>
       </div>
 
-      {/* 文字起こし結果 */}
+      {/* リアルタイム文字起こし結果 */}
       <div className="transcription-results">
-        <h4>文字起こし結果 & 翻訳</h4>
-        <div className="segments">
+        <h4>📝 リアルタイム文字起こし & 翻訳</h4>
+        <div className="segments" ref={segmentsContainerRef}>
           {transcriptionSegments.length > 0 ? (
             transcriptionSegments.map((segment) => (
               <div key={segment.id} className={`segment ${segment.isPartial ? 'partial' : 'complete'}`}>
@@ -480,7 +546,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
                   <span className="timestamp">
                     {segment.timestamp.toLocaleTimeString()}
                   </span>
-                  {segment.isPartial && <span className="partial-indicator">部分結果</span>}
+                  {segment.isPartial && <span className="partial-indicator">🔄 認識中...</span>}
                 </div>
                 <div className="text">{segment.text}</div>
                 
@@ -489,7 +555,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
                   <div className="translation">
                     <div className="translation-header">
                       <span className="translation-label">
-                        {getLanguageName(segment.translation.sourceLanguage)} → {getLanguageName(segment.translation.targetLanguage)}
+                        🌐 {getLanguageName(segment.translation.sourceLanguage)} → {getLanguageName(segment.translation.targetLanguage)}
                       </span>
                     </div>
                     <div className="translated-text">{segment.translation.translatedText}</div>
@@ -499,7 +565,7 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
                 {/* 翻訳中の表示 */}
                 {segment.isTranslating && (
                   <div className="translation-loading">
-                    <span>翻訳中...</span>
+                    <span>🔄 翻訳中...</span>
                   </div>
                 )}
                 
@@ -510,14 +576,14 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
                     className="translate-button"
                     disabled={isTranslating}
                   >
-                    翻訳
+                    🌐 翻訳
                   </button>
                 )}
               </div>
             ))
           ) : (
             <div className="no-results">
-              <p>文字起こしの結果がありません</p>
+              <p>📝 文字起こしの結果がありません</p>
               <p>「文字起こし開始」ボタンをクリックして開始してください</p>
             </div>
           )}
