@@ -7,6 +7,7 @@ export interface CustomAPIGatewayProps {
   createMeetingFunction: lambda.IFunction;
   joinMeetingFunction: lambda.IFunction;
   startTranscriptionFunction: lambda.IFunction;
+  streamTranslateFunction: lambda.IFunction;
 }
 
 export class CustomAPIGateway extends Construct {
@@ -16,7 +17,7 @@ export class CustomAPIGateway extends Construct {
     super(scope, id);
     const api = new apigateway.RestApi(this, 'ChimeApi', {
       restApiName: 'Chime Meeting API',
-      description: 'API for managing Chime meetings and transcription',
+      description: 'API for managing Chime meetings, transcription, and streaming translation',
       defaultCorsPreflightOptions: {
         allowOrigins: apigateway.Cors.ALL_ORIGINS,
         allowMethods: apigateway.Cors.ALL_METHODS,
@@ -33,6 +34,10 @@ export class CustomAPIGateway extends Construct {
     
     const transcription = meetings.addResource('{meetingId}').addResource('transcription');
     transcription.addMethod('POST', new apigateway.LambdaIntegration(props.startTranscriptionFunction));
+
+    // ストリーミング翻訳エンドポイント
+    const translate = api.root.addResource('translate');
+    translate.addMethod('POST', new apigateway.LambdaIntegration(props.streamTranslateFunction));
 
     // Output the API Gateway URL
     new cdk.CfnOutput(this, 'ApiGatewayUrl', {

@@ -45,8 +45,8 @@ const generateCacheKey = (text: string, targetLanguage: string, sourceLanguage?:
   return `${text.toLowerCase().trim()}_${targetLanguage}_${sourceLanguage || 'auto'}`;
 };
 
-// テキストを翻訳する
-export const translateText = async (
+// テキストを翻訳する（基本関数）
+const translateTextInternal = async (
   text: string,
   targetLanguage: string,
   sourceLanguage?: string
@@ -98,6 +98,15 @@ export const translateText = async (
   }
 };
 
+// テキストを翻訳する（公開API）
+export const translateText = async (
+  text: string,
+  targetLanguage: string,
+  sourceLanguage?: string
+): Promise<TranslationResult> => {
+  return translateTextInternal(text, targetLanguage, sourceLanguage);
+};
+
 // 複数のテキストを一括翻訳（ストリーミング翻訳用）
 export const translateBatch = async (
   texts: string[],
@@ -109,7 +118,7 @@ export const translateBatch = async (
   
   for (let i = 0; i < texts.length; i++) {
     try {
-      const result = await translateText(texts[i], targetLanguage, sourceLanguage || 'auto');
+      const result = await translateTextInternal(texts[i], targetLanguage, sourceLanguage || 'auto');
       results.push(result);
       
       // API制限を考慮して遅延を追加（最後の要素以外）
@@ -140,21 +149,27 @@ export const streamTranslate = async (
   onProgress?: (progress: number) => void
 ): Promise<TranslationResult> => {
   try {
+    console.log(`Starting streaming translation: ${text} -> ${targetLanguage}`);
+    
     // 進捗をシミュレート（実際のAPIでは部分結果が利用可能）
     if (onProgress) {
-      onProgress(0.3); // 30% - 翻訳開始
-      await new Promise(resolve => setTimeout(resolve, 100));
+      onProgress(0.1); // 10% - 翻訳開始
+      await new Promise(resolve => setTimeout(resolve, 150));
+      onProgress(0.3); // 30% - 言語検出
+      await new Promise(resolve => setTimeout(resolve, 150));
       onProgress(0.6); // 60% - 翻訳処理中
+      await new Promise(resolve => setTimeout(resolve, 150));
+      onProgress(0.8); // 80% - 翻訳完了
       await new Promise(resolve => setTimeout(resolve, 100));
-      onProgress(0.9); // 90% - 翻訳完了
     }
     
-    const result = await translateText(text, targetLanguage, sourceLanguage || 'auto');
+    const result = await translateTextInternal(text, targetLanguage, sourceLanguage || 'auto');
     
     if (onProgress) {
       onProgress(1.0); // 100% - 完了
     }
     
+    console.log(`Translation completed: ${result.translatedText}`);
     return result;
   } catch (error) {
     console.error('Stream translation error:', error);

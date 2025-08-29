@@ -291,12 +291,154 @@
   margin-bottom: 10px;
 }
 
+/* 単語レベル翻訳の表示 */
+.word-translations {
+  background-color: #f0f8ff;
+  border: 1px solid #87ceeb;
+  border-radius: 6px;
+  padding: 12px;
+  margin: 10px 0;
+  animation: slideIn 0.3s ease;
+}
+
+.word-translations-header {
+  margin-bottom: 8px;
+}
+
+.word-translations-label {
+  font-size: 12px;
+  color: #4682b4;
+  font-weight: 500;
+  background-color: #e6f3ff;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.word-translations-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.word-translation-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: white;
+  padding: 4px 8px;
+  border-radius: 12px;
+  border: 1px solid #e1e8ed;
+  font-size: 12px;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.word-translation-item .original-word {
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.word-translation-item .arrow {
+  color: #7f8c8d;
+  font-size: 10px;
+}
+
+.word-translation-item .translated-word {
+  color: #27ae60;
+  font-weight: 500;
+}
+
+.word-translation-item .confidence {
+  color: #95a5a6;
+  font-size: 10px;
+}
+
+/* 修正されたテキストの表示 */
+.segment .text.corrected {
+  border-left: 3px solid #f39c12;
+  padding-left: 8px;
+  background-color: #fff8e1;
+}
+
+/* 翻訳の進捗バー */
+.translation-progress {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #e9ecef;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3498db, #2ecc71);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.progress-text {
+  font-size: 12px;
+  color: #6c757d;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .translation {
   background-color: #f8f9fa;
   border: 1px solid #e9ecef;
   border-radius: 6px;
   padding: 12px;
   margin-top: 10px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .translation-header {
@@ -317,6 +459,10 @@
   font-size: 15px;
   line-height: 1.4;
   font-style: italic;
+  padding: 8px;
+  background-color: white;
+  border-radius: 4px;
+  border-left: 3px solid #28a745;
 }
 
 .translation-loading {
@@ -351,6 +497,17 @@
   font-weight: 500;
 }
 
+/* ストリーミング翻訳のアニメーション */
+.segment.streaming {
+  border-left: 4px solid #9b59b6;
+  background-color: #f8f4fd;
+}
+
+.segment.streaming .translation {
+  background-color: #f0e6ff;
+  border-color: #9b59b6;
+}
+
 /* レスポンシブデザイン */
 @media (max-width: 768px) {
   .audio-transcription {
@@ -376,6 +533,10 @@
   
   .translation-settings {
     padding: 15px;
+  }
+  
+  .progress-text {
+    font-size: 11px;
   }
 }
 
