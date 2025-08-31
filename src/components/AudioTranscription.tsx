@@ -261,20 +261,8 @@ const AudioTranscription: React.FC<AudioTranscriptionProps> = ({
     recognition.onend = () => {
       console.log('Speech recognition ended');
       isListeningRef.current = false;
-      
-      // 部分的なセグメントがあれば削除
-      if (currentPartialSegmentRef.current) {
-        removePartialSegment();
-      }
-      
-      // 自動的に再開（連続認識）
-      if (isTranscribing) {
-        setTimeout(() => {
-          if (recognitionRef.current && isTranscribing) {
-            recognitionRef.current.start();
-          }
-        }, 100);
-      }
+      recognitionRef.current.stop();
+      recognitionRef.current.start();
     };
     
     return recognition;
